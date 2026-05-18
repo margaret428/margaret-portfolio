@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Margaret Wanjugu Mbuthia | Remote Customer Service & Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0A2342;
+    --teal: #0E7C7B;
+    --teal-light: #13AFAC;
+    --gold: #D4A843;
+    --cream: #FAF8F3;
+    --dark: #1A1A1A;
+    --mid: #555;
+    --light: #E8F5F5;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,124,123,0.25) 0%, transparent 70%);
+    top: -150px; right: -150px;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(14,124,123,0.3);
+    border: 1px solid var(--teal-light);
+    color: var(--teal-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s ease 0.1s both;
+  }
+
+  .hero h1 span { color: var(--gold); font-style: italic; }
+
+  .hero-sub {
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+
+  .hero-roles {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+
+  .role-pill {
+    background: rgba(14,124,123,0.2);
+    border: 1px solid rgba(14,124,123,0.5);
+    color: var(--teal-light);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--teal);
+    padding: 28px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; color: white; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 36px; line-height: 1; }
+  .stat-num span { color: var(--gold); }
+  .stat-label { font-size: 12px; opacity: 0.8; margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    color: var(--navy);
+    margin-bottom: 48px;
+    line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--mid);
+    margin-bottom: 18px;
+  }
+
+  .about-text strong { color: var(--navy); }
+
+  .about-highlights { display: flex; flex-direction: column; gap: 16px; }
+
+  .highlight-card {
+    background: var(--light);
+    border-left: 4px solid var(--teal);
+    padding: 18px 20px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .highlight-card h4 { color: var(--navy); font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .highlight-card p { color: var(--mid); font-size: 13px; line-height: 1.6; }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px 28px;
+    border: 1px solid rgba(14,124,123,0.12);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,35,66,0.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .service-card h3 { color: var(--navy); font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  .service-card p { color: var(--mid); font-size: 14px; line-height: 1.7; }
+
+  /* EXPERIENCE */
+  .experience { background: var(--navy); }
+  .experience .section-label { color: var(--gold); }
+  .experience .section-title { color: var(--white); }
+
+  .timeline { position: relative; padding-left: 32px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal), var(--gold));
+  }
+
+  .timeline-item { position: relative; margin-bottom: 40px; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -28px; top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 4px rgba(14,124,123,0.3);
+  }
+
+  .timeline-item.gold .timeline-dot { background: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,67,0.3); }
+
+  .timeline-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .timeline-item.gold .timeline-date { color: var(--gold); }
+
+  .timeline-role { color: var(--white); font-weight: 600; font-size: 17px; margin-bottom: 3px; }
+  .timeline-company { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 10px; }
+
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal-light); }
+  .timeline-item.gold .timeline-bullets li::before { color: var(--gold); }
+
+  /* SKILLS */
+  .skills { background: var(--white); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+  .skill-pill {
+    background: var(--light);
+    border: 1px solid rgba(14,124,123,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .skill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+  /* CERTIFICATIONS */
+  .certs { background: var(--cream); }
+
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+  .cert-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 24px;
+    border: 1px solid rgba(10,35,66,0.08);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: box-shadow 0.3s;
+  }
+
+  .cert-card:hover { box-shadow: 0 8px 30px rgba(10,35,66,0.10); }
+
+  .cert-badge {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .cert-card h4 { color: var(--navy); font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.4; }
+  .cert-card p { color: var(--teal); font-size: 12px; font-weight: 500; }
+
+  /* CONTACT */
+  .contact {
+    background: linear-gradient(135deg, var(--navy) 0%, #0D3D5F 100%);
+    text-align: center;
+    padding: 80px 24px;
+  }
+
+  .contact .section-label { color: var(--gold); }
+  .contact .section-title { color: var(--white); margin-bottom: 16px; }
+  .contact p { color: rgba(255,255,255,0.65); margin-bottom: 40px; font-size: 16px; }
+
+  .contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 20px 28px;
+    min-width: 200px;
+  }
+
+  .contact-card .cc-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-light); margin-bottom: 6px; }
+  .contact-card .cc-value { color: var(--white); font-size: 14px; font-weight: 500; }
+
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(14,124,123,0.25);
+    border: 1px solid var(--teal);
+    color: var(--teal-light);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .avail-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4ADE80;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* FOOTER */
+  footer {
+    background: #050F1C;
+    text-align: center;
+    padding: 20px;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">🌍 Available for Remote Work Worldwide</div>
+  <h1>Margaret Wanjugu<br/><span>Mbuthia</span></h1>
+  <p class="hero-sub">Remote Customer Service Professional & Virtual Assistant with 5+ years of experience delivering exceptional client experiences across banking, sales, and digital platforms.</p>
+  <div class="hero-roles">
+    <span class="role-pill">📞 Customer Service Representative</span>
+    <span class="role-pill">💻 Virtual Assistant</span>
+    <span class="role-pill">🏦 Banking Operations</span>
+    <span class="role-pill">📊 CRM & Admin Support</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:margaretwmbuthia@gmail.com" class="btn-primary">Hire Me</a>
+    <a href="#contact" class="btn-outline">View Contact</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">5<span>+</span></div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">120<span>%</span></div>
+    <div class="stat-label">Sales KPI Achievement</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4</div>
+    <div class="stat-label">NCBA Certifications</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Languages (EN & SW)</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="container">
+    <div class="section-label">About Me</div>
+    <div class="section-title">A reliable remote professional<br/>you can count on</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am <strong>Margaret Wanjugu Mbuthia</strong>, a dedicated customer experience and virtual assistant professional based in <strong>Nairobi, Kenya</strong>, open to remote opportunities worldwide.</p>
+        <p>With 5+ years across banking contact centre operations, direct B2C sales, and client relationship management, I bring a <strong>proven track record of exceeding targets</strong>, resolving complex issues independently, and managing high-volume client interactions with professionalism and warmth.</p>
+        <p>I am certified by <strong>NCBA</strong> in Customer Experience, User Access Management, and Access Controls — and I bring compliance awareness in <strong>AML, KYC, and Data Protection</strong> that makes me especially valuable for remote roles handling sensitive client data.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <h4>🎯 120% Sales Target Achievement</h4>
+          <p>Consistently exceeded cross-selling KPIs at Banking Service Loop NCBA in 2024/2025.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>🌐 Remote-Ready Setup</h4>
+          <p>Stable internet, personal laptop, and full availability to overlap with international time zones (USA, UK, AU).</p>
+        </div>
+        <div class="highlight-card">
+          <h4>🗣️ Bilingual Professional</h4>
+          <p>Fluent in English (professional level) and Swahili — effective communicator with diverse global teams.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>✅ Compliance Certified</h4>
+          <p>Trained in AML, KYC, Data Protection, and Access Controls — trusted with sensitive client data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="container">
+    <div class="section-label">What I Offer</div>
+    <div class="section-title">Remote services I can<br/>deliver for your team</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📞</div>
+        <h3>Customer Service Support</h3>
+        <p>Inbound & outbound customer support via phone, email, and live chat. Complaint resolution, first-contact resolution, and escalation management.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <h3>Virtual Assistant</h3>
+        <p>Calendar & appointment management, email inbox management, data entry, document preparation, and administrative support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>CRM & Data Management</h3>
+        <p>Accurate CRM data entry and record-keeping, customer database management, and weekly reporting using Microsoft Office and Google Workspace.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💰</div>
+        <h3>Sales Support</h3>
+        <p>Outbound sales calls, lead follow-up, cross-selling, upselling, and pipeline tracking. Proven 120% KPI achievement in banking sales.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔒</div>
+        <h3>Compliance-Aware Support</h3>
+        <p>KYC verification support, AML-compliant client interactions, and data protection best practices — ideal for regulated industries.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌍</div>
+        <h3>Multilingual Communication</h3>
+        <p>Professional English communication for international clients, plus Swahili support for East African markets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="container">
+    <div class="section-label">Experience</div>
+    <div class="section-title">5+ years of client-facing<br/>excellence</div>
+    <div class="timeline">
+
+      <div class="timeline-item gold">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Aug 2024 – Present</div>
+        <div class="timeline-role">Customer Experience & Care Representative</div>
+        <div class="timeline-company">Banking Service Loop NCBA · Nairobi, Kenya</div>
+        <ul class="timeline-bullets">
+          <li>Managed 50–100 daily customer interactions across phone, email, and digital channels</li>
+          <li>Achieved 120% of cross-selling targets in 2024/2025</li>
+          <li>Processed KYC, AML-compliant documentation and banking requests</li>
+          <li>Prepared weekly management reports using Microsoft Office tools</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Sep 2021 – Jul 2024</div>
+        <div class="timeline-role">Software Business Lead (Client-Facing)</div>
+        <div class="timeline-company">OTM Limited · Nairobi, Kenya</div>
+        <ul class="timeline-bullets">
+          <li>Managed multiple client accounts remotely and in-person simultaneously</li>
+          <li>Onboarded clients, scheduled training sessions, and provided ongoing technical support</li>
+          <li>Maintained high client retention through proactive relationship management</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Aug 2019 – Aug 2021</div>
+        <div class="timeline-role">Senior Sales Associate</div>
+        <div class="timeline-company">Copia Kenya Ltd · Nairobi, Kenya</div>
+        <ul class="timeline-bullets">
+          <li>Consistently exceeded monthly B2C sales targets</li>
+          <li>Mentored junior team members on sales and customer service</li>
+          <li>Drove customer acquisition, retention, and satisfaction</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jul 2016 – Dec 2018</div>
+        <div class="timeline-role">Teller & Front Office Assistant</div>
+        <div class="timeline-company">Zeepo Ltd & Wananchi SACCO · Nairobi, Kenya</div>
+        <ul class="timeline-bullets">
+          <li>Processed high-volume financial transactions with full accuracy and compliance</li>
+          <li>First point of contact for member and customer inquiries</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills">
+  <div class="container">
+    <div class="section-label">Skills & Tools</div>
+    <div class="section-title">What I bring to<br/>every remote role</div>
+    <div class="skills-grid">
+      <div class="skill-pill"><span class="skill-dot"></span>CRM Systems & Call Logging</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Microsoft Office Suite</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Google Workspace</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Email & Live Chat Support</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Zoom / Google Meet / Teams</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Data Entry & Reporting</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Calendar Management</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Complaint Resolution</div>
+      <div class="skill-pill"><span class="skill-dot"></span>KYC & AML Compliance</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Outbound & Inbound Sales</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Pipeline Management</div>
+      <div class="skill-pill"><span class="skill-dot"></span>English & Swahili (Bilingual)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs">
+  <div class="container">
+    <div class="section-label">Certifications</div>
+    <div class="section-title">Professionally verified<br/>credentials</div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-badge">🏆</div>
+        <div>
+          <h4>Customer Experience – NCBA Way Service Standards</h4>
+          <p>NCBA · December 2024</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🧠</div>
+        <div>
+          <h4>Embracing a Customer-Obsessed Mentality</h4>
+          <p>NCBA · December 2024</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🔐</div>
+        <div>
+          <h4>User Access Management Training</h4>
+          <p>NCBA · December 2024</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🛡️</div>
+        <div>
+          <h4>Implementing Access Controls: Step-by-Step</h4>
+          <p>NCBA · February 2025</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">⚖️</div>
+        <div>
+          <h4>AML, CTF & Counter Proliferation Financing</h4>
+          <p>Banking Compliance · 2024</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🤖</div>
+        <div>
+          <h4>AI Fluency & Digital Skills</h4>
+          <p>Professional Development · 2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <div class="section-title">Ready to start immediately</div>
+    <p>Available for full-time or part-time remote roles. Open to international companies worldwide.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="cc-label">Email</div>
+        <div class="cc-value">margaretwmbuthia@gmail.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-label">Phone / WhatsApp</div>
+        <div class="cc-value">+254 726 099 353</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-label">Location</div>
+        <div class="cc-value">Nairobi, Kenya · UTC+3</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-label">Time Zone Overlap</div>
+        <div class="cc-value">USA · UK · Australia</div>
+      </div>
+    </div>
+    <div class="availability-badge">
+      <span class="avail-dot"></span>
+      Available Now — Immediate Start
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Margaret Wanjugu Mbuthia · Remote Customer Service & Virtual Assistant · Nairobi, Kenya</p>
+</footer>
+
+</body>
+</html>
